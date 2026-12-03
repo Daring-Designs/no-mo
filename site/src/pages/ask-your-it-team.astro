@@ -1,0 +1,406 @@
+---
+import Base from '../layouts/Base.astro';
+
+const questions = [
+  {
+    id: 'products',
+    label: 'Which Mosyle products are switched on',
+    text: 'Which Mosyle products and features are switched on for my Mac (for example MDM, antivirus, web filtering, Admin On-Demand, Automated Zero Trust)?',
+    checked: true,
+  },
+  {
+    id: 'zero-trust',
+    label: 'Whether Automated Zero Trust (LeeryAI) is on',
+    text: 'Is Automated Zero Trust, the feature Mosyle says is powered by LeeryAI, switched on for my Mac? If so, what does it record about the programs I run?',
+    checked: true,
+  },
+  {
+    id: 'collected',
+    label: 'What is collected about how I use the Mac',
+    text: 'What information about my use of this Mac is collected (for example apps opened, files, websites visited, location, screen contents)?',
+    checked: true,
+  },
+  {
+    id: 'access',
+    label: 'Who can see it',
+    text: 'Who can see that information, inside the organisation and at Mosyle or other suppliers?',
+    checked: true,
+  },
+  {
+    id: 'retention',
+    label: 'How long it is kept',
+    text: 'How long is that information kept, and where is it stored?',
+    checked: true,
+  },
+  {
+    id: 'see-my-data',
+    label: 'Whether I can see the data held about me',
+    text: 'Can I see the information that has been collected about me and my Mac? If so, how do I ask for it?',
+    checked: true,
+  },
+  {
+    id: 'scripts',
+    label: 'Whether custom scripts are run on my Mac',
+    text: 'Does the organisation run its own scripts on my Mac through Mosyle? If so, what do they do?',
+    checked: false,
+  },
+  {
+    id: 'policy',
+    label: 'Where the written policy is',
+    text: 'Is there a written policy on device monitoring that I can read?',
+    checked: true,
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Ask your IT team what Mosyle collects: an email you can send',
+    mainEntityOfPage: 'https://no-mo.org/ask-your-it-team/',
+    author: { '@type': 'Organization', name: 'No-Mo' },
+  },
+];
+---
+
+<Base
+  title="Ask IT what Mosyle collects on your Mac: an email you can send"
+  description="Build a short, polite email asking your IT team what Mosyle and LeeryAI collect from your work or school Mac. Written in your browser, sent from your own mail app, nothing stored."
+  schema={schema}
+>
+  <h1>Ask your IT team what Mosyle collects</h1>
+  <p class="lede">
+    The app shows what is installed. Only the people who run your organisation’s Mosyle console can say what is
+    switched on and what is recorded. This page writes the email that asks them, and asks whether you can see
+    your data.
+  </p>
+
+  <form class="letter-form" id="letter-form">
+    <label class="field">
+      <span>Paste your No-Mo report (optional)</span>
+      <textarea name="report" rows="5" spellcheck="false" placeholder="In the app, press Copy report, then paste it here."></textarea>
+      <small>
+        It is read here in your browser to write questions about what was found. It is not uploaded and does not
+        go into the email.
+      </small>
+    </label>
+
+    <fieldset id="found-questions" hidden>
+      <legend>Found in your report</legend>
+    </fieldset>
+
+    <fieldset>
+      <legend>What do you want to know?</legend>
+      {
+        questions.map((question) => (
+          <label class="check">
+            <input type="checkbox" name="question" value={question.text} checked={question.checked} />
+            <span>{question.label}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <label class="field">
+      <span>Where do you live? Some places give you a legal right to a copy of your data, if you sign with your name.</span>
+      <select name="region">
+        <option value="">Somewhere else, or I’d rather not say</option>
+        <option value="gdpr">EU or UK</option>
+        <option value="california">California</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Sign it as (optional)</span>
+      <input type="text" name="signature" autocomplete="off" placeholder="A colleague" />
+    </label>
+
+    <label class="field">
+      <span>Your email</span>
+      <textarea name="letter" rows="16" spellcheck="true"></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="button" id="copy-letter">Copy the email</button>
+      <a class="button quiet" id="open-letter" href="mailto:">Open in my mail app</a>
+    </div>
+    <p class="form-note">
+      “Open in my mail app” uses this device’s default mail account. On a work Mac that is probably your work
+      address. To send from another address, copy the email instead.
+    </p>
+    <p class="form-note" id="letter-status" role="status"></p>
+  </form>
+
+  <p>
+    Everything on this page happens in your browser. Nothing you tick or type is sent to this site, and the email
+    goes out from your own mail app to whoever you address it to.
+  </p>
+
+  <h2>Asking without your name on it</h2>
+  <p>
+    This site doesn’t send the email for you, on purpose. A form that mails any address from a made-up sender is
+    what spammers look for, and a message to IT from a stranger’s domain reads like phishing and tends to be
+    ignored. You can still keep your name off it:
+  </p>
+  <ul>
+    <li>
+      <strong>Use a separate address.</strong> A new free mailbox made just for this works anywhere. An email
+      alias service does too, as long as it can send from the alias and not only receive. IT sees that address
+      and replies to it.
+    </li>
+    <li>
+      <strong>Don’t send it from the managed Mac.</strong> Use a personal phone or computer on a network that
+      isn’t your organisation’s.
+    </li>
+    <li>
+      <strong>Ask as a group.</strong> A question from a staff council, union rep or student body carries more
+      weight and points at nobody.
+    </li>
+  </ul>
+  <p>
+    Two limits to be straight about. In a small organisation, IT may guess who is asking however it arrives. And
+    an anonymous email can only get general answers: a request for a copy of <em>your own</em> data has to say who
+    you are, so the EU, UK and California wording is only added when you sign with your name.
+  </p>
+
+  <h2>Bring evidence</h2>
+  <p>
+    A specific question is harder to wave away. Run <a href="/">No-Mo</a> first and paste the report into the
+    box above, so the email asks about what is really on your Mac. If you decide to attach the report itself,
+    read it first: it names your Mac and the management server.
+  </p>
+  <p class="form-note">
+    This page is general information, not legal advice. Whether a data-access law covers you depends on where you
+    are and who your organisation is.
+  </p>
+</Base>
+
+<style>
+  .letter-form {
+    margin-block: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+  }
+
+  fieldset {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  .field > span {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  :global(.check) {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding-block: 0.3rem;
+    cursor: pointer;
+  }
+
+  .field {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .field small {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+
+  fieldset[hidden] {
+    display: none;
+  }
+
+  select,
+  input[type='text'],
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  textarea {
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  button.button {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .letter-form .actions {
+    margin-block: 0 0.5rem;
+  }
+
+  .form-note {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#letter-form');
+  const letter = form?.querySelector<HTMLTextAreaElement>('textarea[name="letter"]');
+  const report = form?.querySelector<HTMLTextAreaElement>('textarea[name="report"]');
+  const foundQuestions = document.querySelector<HTMLFieldSetElement>('#found-questions');
+
+  // What to ask when a report mentions a given piece of Mosyle software.
+  const findings = [
+    {
+      pattern: /zerotrust/i,
+      label: 'The Zero Trust extension',
+      text: 'Mosyle’s Zero Trust extension is installed and active on my Mac with Endpoint Security access, which means it is told about every program that starts. What does it record about the programs I run, and is that sent to Mosyle?',
+    },
+    {
+      pattern: /security\.detection|MosyleDetectionExtension/i,
+      label: 'The security detection extension',
+      text: 'Mosyle’s security detection extension is running with Endpoint Security access, which lets it see programs starting and files being opened. What does it log, and who reviews those logs?',
+    },
+    {
+      pattern: /MosyleMonitor|tools\.monitor/i,
+      label: 'The MosyleMonitor process',
+      text: 'A background process named MosyleMonitor runs as root on my Mac. What does it monitor?',
+    },
+    {
+      pattern: /MosyleAOD|msprivilegesd|aod\.privileges/i,
+      label: 'Admin On-Demand',
+      text: 'Admin On-Demand is installed. Is my use of administrator rights logged, and what is recorded when I use them?',
+    },
+    {
+      pattern: /diagnostic\.report/i,
+      label: 'Diagnostic reports',
+      text: 'There is a managed setting named com.mosyle.macos.diagnostic.report on my Mac. What goes into those diagnostic reports, and where are they sent?',
+    },
+    {
+      pattern: /Network Extension/i,
+      label: 'The network extension',
+      text: 'Mosyle has a network extension on my Mac, which can see or filter network traffic. Are the websites I visit recorded?',
+    },
+    {
+      pattern: /Granted by the organisation:.*(Accessibility|Send keystrokes|Automation)/i,
+      label: 'Control permissions granted by a profile',
+      text: 'A management profile grants Mosyle’s software permission to control the computer (Accessibility, Automation or sending keystrokes), and I cannot switch that off. What is it used for?',
+    },
+    {
+      pattern: /Granted by the organisation:.*Full Disk Access/i,
+      label: 'Full Disk Access granted by a profile',
+      text: 'A management profile grants Mosyle’s software Full Disk Access, which covers every file on the Mac including my documents and mail. Which files does it read, and is any file content sent off the Mac?',
+    },
+    {
+      pattern: /Connected to \d/i,
+      label: 'Open connections to outside servers',
+      text: 'Mosyle’s processes on my Mac hold open connections to outside servers. What information about me or my use of the Mac is sent over them?',
+    },
+  ];
+
+  function showFindings(): void {
+    if (!report || !foundQuestions) return;
+    const matched = findings.filter((finding) => finding.pattern.test(report.value));
+    foundQuestions.querySelectorAll('label').forEach((label) => label.remove());
+    for (const finding of matched) {
+      const label = document.createElement('label');
+      label.className = 'check';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.name = 'question';
+      box.value = finding.text;
+      box.checked = true;
+      const caption = document.createElement('span');
+      caption.textContent = finding.label;
+      label.append(box, caption);
+      foundQuestions.append(label);
+    }
+    foundQuestions.hidden = matched.length === 0;
+  }
+  const openLink = document.querySelector<HTMLAnchorElement>('#open-letter');
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-letter');
+  const status = document.querySelector<HTMLElement>('#letter-status');
+  const subject = 'A question about Mosyle on our Macs';
+
+  const rights: Record<string, string> = {
+    gdpr: 'Please also treat this as a request under Article 15 of the GDPR for a copy of the personal data held about me through Mosyle.',
+    california:
+      'If the California Consumer Privacy Act applies to our organisation, please also treat this as a request to know what personal information has been collected about me through Mosyle.',
+  };
+
+  function compose(): string {
+    if (!form) return '';
+    const data = new FormData(form);
+    const chosen = data.getAll('question').map(String);
+    const region = String(data.get('region') ?? '');
+    const name = String(data.get('signature') ?? '').trim();
+    const signature = name || 'A colleague';
+
+    const usedReport = Boolean(foundQuestions && !foundQuestions.hidden);
+    const opening = usedReport
+      ? 'Our Macs are managed with Mosyle. I ran No-Mo, a free open-source tool that lists the management software on a Mac, and I would like to understand what it found. Could you tell me:'
+      : 'Our Macs are managed with Mosyle. I would like to understand what that means for the people who use them. Could you tell me:';
+
+    const lines = [
+      'Hello,',
+      '',
+      opening,
+      '',
+      ...chosen.map((question, position) => `${position + 1}. ${question}`),
+      '',
+    ];
+    // A request for your own data only works with your name on it.
+    if (rights[region] && name) {
+      lines.push(rights[region], '');
+    }
+    lines.push('I am asking so that I understand how the device I work on is monitored. Thank you for your time.', '', signature);
+    return lines.join('\n');
+  }
+
+  function updateLink(): void {
+    if (!letter || !openLink) return;
+    openLink.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter.value)}`;
+  }
+
+  function rewrite(): void {
+    if (!letter) return;
+    letter.value = compose();
+    updateLink();
+  }
+
+  form?.addEventListener('input', (event) => {
+    if (event.target === letter) {
+      updateLink();
+      return;
+    }
+    if (event.target === report) {
+      showFindings();
+    }
+    rewrite();
+  });
+
+  copyButton?.addEventListener('click', async () => {
+    if (!letter || !status) return;
+    try {
+      await navigator.clipboard.writeText(letter.value);
+      status.textContent = 'Copied. Paste it into an email from the address you want to use.';
+    } catch {
+      letter.select();
+      status.textContent = 'Could not copy automatically. The text is selected: press Command-C.';
+    }
+  });
+
+  rewrite();
+</script>

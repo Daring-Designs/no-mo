@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+
+const steps = [
+  {
+    name: 'Check whether the Mac is managed',
+    text: 'Open Terminal and run profiles status -type enrollment. "MDM enrollment: Yes" means an organisation manages the Mac.',
+  },
+  {
+    name: 'Look at the management profile',
+    text: 'Open System Settings, General, Device Management. A managed Mac lists its profile there, with the organisation’s name and the settings it enforces.',
+  },
+  {
+    name: 'List system extensions',
+    text: 'Run systemextensionsctl list. Endpoint Security extensions are told about every program that starts; Network Extensions can see or filter traffic.',
+  },
+  {
+    name: 'Read the privacy lists',
+    text: 'Open System Settings, Privacy & Security and read Screen Recording, Accessibility, Input Monitoring and Full Disk Access.',
+  },
+  {
+    name: 'Check what runs in the background',
+    text: 'Open System Settings, General, Login Items and read the Allow in the Background list.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to tell if your work or school Mac is being monitored',
+    step: steps.map((step) => ({ '@type': 'HowToStep', name: step.name, text: step.text })),
+  },
+];
+---
+
+<Base
+  title="How to tell if your work or school Mac is being monitored"
+  description="Five checks that show whether a Mac is managed by an employer or school, which monitoring software has deep access, and what it is allowed to see. No admin password needed."
+  schema={schema}
+>
+  <h1>How to tell if your work Mac is being monitored</h1>
+  <p class="lede">
+    A Mac can’t hide that it is managed. macOS records who manages it and which software has deep access, and you
+    can read most of that without an administrator password. Five checks, about five minutes.
+  </p>
+
+  <h2>1. Is the Mac managed?</h2>
+  <pre><code>profiles status -type enrollment</code></pre>
+  <p>
+    <code>MDM enrollment: Yes</code> means an organisation manages this Mac through MDM, Apple’s remote management
+    system. On a managed Mac the output can also include an <code>MDM server</code> line, and the address tells you
+    which product is in use: Mosyle, Jamf, Kandji, Intune and others each use their own.
+  </p>
+  <p>
+    <code>MDM enrollment: No</code> means no organisation manages it. Monitoring software could still have been
+    installed by hand, so keep going.
+  </p>
+
+  <h2>2. What does the management profile enforce?</h2>
+  <p>
+    Open System Settings, then General, then Device Management. A managed Mac shows its MDM profile here, with the
+    organisation’s name. Click it to read the settings it applies, such as restrictions, certificates, Wi-Fi and
+    VPN settings, and privacy permissions granted on your behalf.
+  </p>
+
+  <h2>3. Which software has deep access?</h2>
+  <pre><code>systemextensionsctl list</code></pre>
+  <p>Two kinds matter:</p>
+  <ul>
+    <li>
+      <strong>Endpoint Security extensions</strong> are told about every program that starts and every file that
+      is opened. Antivirus and “zero trust” tools use them.
+    </li>
+    <li>
+      <strong>Network Extensions</strong> can see or filter the Mac’s network traffic. Web filters and VPNs use
+      them.
+    </li>
+  </ul>
+  <p>Each line names the developer, so you can see whose software it is.</p>
+
+  <h2>4. What is it permitted to see?</h2>
+  <p>
+    Open System Settings, then Privacy &amp; Security, and read these lists: <strong>Screen Recording</strong>,
+    <strong>Accessibility</strong>, <strong>Input Monitoring</strong> and <strong>Full Disk Access</strong>. An app
+    in Screen Recording can capture your screen. One caution: permissions granted by a management profile may not
+    be listed here, so an empty list on a managed Mac is not proof.
+  </p>
+
+  <h2>5. What runs in the background?</h2>
+  <p>
+    Open System Settings, then General, then Login Items. The “Allow in the Background” list shows software that
+    starts by itself. Management and monitoring tools appear here under their developer’s name.
+  </p>
+
+  <h2>What these checks can’t tell you</h2>
+  <p>
+    They show what software is present and what access it holds. They don’t show what it has collected, or which
+    features your organisation has switched on. For that you have to
+    <a href="/ask-your-it-team/">ask the IT team</a>, and in some places you have a legal right to an answer.
+  </p>
+
+  <h2>If the Mac is managed by Mosyle</h2>
+  <p>
+    <a href="/">No-Mo</a> is a free, open-source Mac app that runs these checks for Mosyle in one go and adds what
+    its software is running, where it connects and who signed it. See also
+    <a href="/what-is-mosyle/">what Mosyle is</a> and <a href="/what-can-mosyle-see/">what it can see</a>.
+  </p>
+</Base>

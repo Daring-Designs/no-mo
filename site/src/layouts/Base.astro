@@ -1,0 +1,262 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+}
+
+const { title, description, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const repository = 'https://github.com/Daring-Designs/no-mo';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="No-Mo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {schema.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        No-Mo
+      </a>
+      <nav aria-label="Main">
+        <a href="/what-is-mosyle/">What is Mosyle?</a>
+        <a href="/what-can-mosyle-see/">What it sees</a>
+        <a href="/what-is-leeryai/">LeeryAI</a>
+        <a href="/check-for-mosyle-on-mac/">Check by hand</a>
+        <a href="/ask-your-it-team/">Ask IT</a>
+        <a href={repository}>GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a href="/what-is-mosyle/">What is Mosyle?</a> ·
+        <a href="/what-can-mosyle-see/">What can Mosyle see?</a> ·
+        <a href="/what-is-leeryai/">What is LeeryAI?</a> ·
+        <a href="/is-my-mac-being-monitored/">Is my Mac being monitored?</a> ·
+        <a href="/check-for-mosyle-on-mac/">Check for Mosyle by hand</a> ·
+        <a href="/ask-your-it-team/">Ask your IT team</a>
+      </p>
+      <p>
+        No-Mo is free and open source under the MIT licence. It only reads: it does not stop, change or remove
+        anything, and it sends nothing anywhere.
+      </p>
+      <p>
+        Not affiliated with, endorsed by or connected to Mosyle. Mosyle and LeeryAI are trademarks of Mosyle
+        Corporation, used here only to say what the app looks for.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #14110f;
+    --paper: #f4ede2;
+    --card: #fbf7f0;
+    --line: #d9cfbf;
+    --muted: #6b6259;
+    --accent: #c9461c;
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+  }
+
+  code,
+  pre {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.875em;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    line-height: 1.5;
+  }
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: #e9dfd0;
+  }
+
+  .site-header,
+  main,
+  .site-footer {
+    width: min(100% - 2.5rem, 46rem);
+    margin-inline: auto;
+  }
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.5rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.9375rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .site-header nav a {
+    color: var(--ink);
+  }
+
+  h1 {
+    margin: 2.5rem 0 1rem;
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    margin: 3.5rem 0 0.75rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h3 {
+    margin: 2rem 0 0.25rem;
+    font-size: 1.1875rem;
+  }
+
+  .lede {
+    font-size: 1.3125rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 2rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .button.quiet {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .report {
+    margin-block: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .report b {
+    color: var(--accent);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  th,
+  td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sources {
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .site-footer {
+    margin-top: 5rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--line);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

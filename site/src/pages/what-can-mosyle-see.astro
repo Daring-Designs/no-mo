@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'What can Mosyle see on my Mac?',
+    description: 'What Mosyle MDM and its security tools can and cannot see on a managed Mac, and how to check what access it holds on yours.',
+    mainEntityOfPage: 'https://no-mo.org/what-can-mosyle-see/',
+    author: { '@type': 'Organization', name: 'No-Mo' },
+  },
+];
+---
+
+<Base
+  title="What can Mosyle see on my Mac? MDM, security tools and LeeryAI"
+  description="What Mosyle can and cannot see on a managed Mac: what Apple’s MDM allows, what the security tools and admin scripts add, and how to check the access it holds on yours."
+  schema={schema}
+>
+  <h1>What can Mosyle see on my Mac?</h1>
+  <p class="lede">
+    It depends on which parts of Mosyle your organisation uses and how it has set them up. There are three layers,
+    and each one can see more than the last.
+  </p>
+
+  <h2>Layer 1: device management (MDM)</h2>
+  <p>
+    Mosyle is an MDM: it uses the management system Apple builds into macOS. Apple’s MDM lets an organisation:
+  </p>
+  <ul>
+    <li>See device details: name, model, serial number, macOS version, free storage and battery level.</li>
+    <li>See which apps are installed, with each app’s name, size and identifier.</li>
+    <li>Install apps and settings.</li>
+    <li>Lock the Mac remotely with a PIN.</li>
+  </ul>
+  <p>
+    Apple’s documented queries are about the device, its apps and its settings. They are not a window onto what
+    you do in those apps.
+  </p>
+
+  <h2>Layer 2: Mosyle’s own software on the Mac</h2>
+  <p>
+    Mosyle also installs its own software, and that is where the limits of Apple’s MDM stop applying. Alongside
+    management, Mosyle’s site lists a “macOS NextGen Antivirus”, “Hardening &amp; Compliance”, “Admin On-Demand”
+    for admin rights, encrypted DNS with website category filters, and “Automated Zero Trust”. Security software
+    of this kind on a Mac typically works through:
+  </p>
+  <ul>
+    <li>
+      <strong>An Endpoint Security extension</strong>, which is told about every program that starts and every
+      file that is opened.
+    </li>
+    <li>
+      <strong>A Network Extension or DNS filter</strong>, which can see which sites and servers the Mac talks to.
+    </li>
+    <li>
+      <strong>Privacy permissions</strong> such as Full Disk Access, which an organisation can grant without asking
+      you.
+    </li>
+  </ul>
+  <p>
+    Which of these your Mac actually has is something you can check. <a href="/">No-Mo</a> lists each one it
+    finds.
+  </p>
+
+  <h2>Layer 3: scripts from the administrator</h2>
+  <p>
+    Mosyle’s site lists “Remote scripting for macOS”: administrators can send their own scripts to a Mac. A
+    script can read whatever the account it runs under can read, so what gets collected this way is whatever an
+    administrator chooses to write. Whether anyone does is a question of your organisation’s policy, not of what
+    the software is capable of.
+  </p>
+
+  <h2>Where LeeryAI fits</h2>
+  <p>
+    LeeryAI is the engine behind Automated Zero Trust, one of the security tools in layer 2. Mosyle describes it as
+    tracking and analysing every program that runs on a managed Mac. <a href="/what-is-leeryai/">More on LeeryAI</a>.
+  </p>
+
+  <h2>How to find out what applies to you</h2>
+  <ol>
+    <li>
+      Check what access Mosyle holds on your Mac, with <a href="/">No-Mo</a> or
+      <a href="/check-for-mosyle-on-mac/">by hand in Terminal</a>.
+    </li>
+    <li>
+      Read your organisation’s acceptable-use or device policy. It should say what is monitored.
+    </li>
+    <li>
+      Ask the IT team. They can see exactly which Mosyle features are switched on, and no tool on the Mac can.
+    </li>
+  </ol>
+  <p>
+    On a Mac your employer or school owns, assume layer 1 at minimum. On a personal Mac that was never enrolled in
+    anyone’s device management, none of this applies.
+  </p>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://business.mosyle.com/">Mosyle: product and feature list</a></li>
+    <li>
+      <a href="https://support.apple.com/guide/deployment/device-information-queries-depa9e8e14a4/web">Apple: device information queries</a>
+    </li>
+    <li>
+      <a href="https://support.apple.com/guide/deployment/installed-app-queries-dep5bada31d1/web">Apple: installed app queries</a>
+    </li>
+    <li>
+      <a href="https://support.apple.com/guide/deployment/lock-and-locate-devices-depb980a0be4/web">Apple: lock and locate devices</a>
+    </li>
+  </ul>
+</Base>

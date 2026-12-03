@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+
+const steps = [
+  {
+    name: 'See whether the Mac is managed at all',
+    text: 'Run profiles status -type enrollment. "MDM enrollment: No" means no organisation manages this Mac.',
+  },
+  {
+    name: 'See who manages it',
+    text: 'Look for an MDM server line in the output of profiles status -type enrollment. If there is none, run sudo profiles show -type enrollment and read the ServerURL line. A Mosyle address means Mosyle.',
+  },
+  {
+    name: 'Look for Mosyle files and background items',
+    text: 'List /Library/LaunchDaemons, /Library/LaunchAgents, /Applications and /Library/Application Support and search for "mosyle".',
+  },
+  {
+    name: 'Look for system extensions',
+    text: 'Run systemextensionsctl list and look for Mosyle under Endpoint Security or Network Extensions.',
+  },
+  {
+    name: 'See what is running',
+    text: 'Run ps aux and search for "mosyle" to list its processes with CPU and memory use.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to check if Mosyle or LeeryAI is on your Mac',
+    step: steps.map((step) => ({ '@type': 'HowToStep', name: step.name, text: step.text })),
+  },
+];
+---
+
+<Base
+  title="How to check if Mosyle or LeeryAI is on your Mac"
+  description="Five Terminal commands that show whether a Mac is managed by Mosyle, the software LeeryAI works through: MDM enrolment, files, system extensions and running processes."
+  schema={schema}
+>
+  <h1>How to check if Mosyle is on your Mac</h1>
+  <p class="lede">
+These are the
+    same checks <a href="/">No-Mo</a> runs, done by hand in Terminal. All of them only read.
+  </p>
+
+  <h2>1. Is the Mac managed at all?</h2>
+  <pre><code>profiles status -type enrollment</code></pre>
+  <p>
+    <code>MDM enrollment: No</code> means no organisation manages this Mac, and Mosyle is installed through MDM
+    enrolment. <code>Yes</code> means some organisation does.
+  </p>
+  <p>
+    You can see the same thing in System Settings under General, then Device Management. A managed Mac lists its
+    management profile there.
+  </p>
+
+  <h2>2. Who manages it?</h2>
+  <p>
+    On a managed Mac the first command can also print an <code>MDM server</code> line. An address containing
+    <code>mosyle</code>, such as <code>business.mosyle.io</code>, means the Mac is managed by Mosyle. If the line
+    isn’t there, this shows the same address but needs an administrator password:
+  </p>
+  <pre><code>sudo profiles show -type enrollment</code></pre>
+  <p>Read the <code>ServerURL</code> line.</p>
+
+  <h2>3. Are there Mosyle files or background items?</h2>
+  <pre><code>ls /Library/LaunchDaemons /Library/LaunchAgents ~/Library/LaunchAgents \
+   /Applications "/Library/Application Support" | grep -i mosyle</code></pre>
+  <p>
+    Mosyle’s identifiers start with <code>com.mosyle.</code>, so anything it installs shows up in this search. No
+    output means nothing matched.
+  </p>
+
+  <h2>4. Does it have a system extension?</h2>
+  <pre><code>systemextensionsctl list</code></pre>
+  <p>
+    Look for Mosyle under <code>endpoint_security</code> or <code>network_extension</code>. An Endpoint Security
+    extension is told about every program that starts, which is the access a feature like Automated Zero Trust
+    needs. A Network Extension can see or filter network traffic.
+  </p>
+
+  <h2>5. What is running right now?</h2>
+  <pre><code>ps aux | grep -i mosyle | grep -v grep</code></pre>
+  <p>Each line is a running process, with its owner, CPU and memory use.</p>
+
+  <h2>6. What is it allowed to do?</h2>
+  <p>
+    Open System Settings, then Privacy &amp; Security, and look through Screen Recording, Accessibility, Input
+    Monitoring and Full Disk Access. Each list shows the apps you have been asked about. Permissions an
+    organisation grants through a management profile may not be listed there, so an empty list is not proof.
+  </p>
+
+  <h2>What these checks don’t show</h2>
+  <p>
+    They show that the software is present and what access it has. They do not show what it collects, and they
+    cannot show whether the organisation has switched on Automated Zero Trust, because that setting lives in its
+    Mosyle console. For that, ask the IT team that manages the Mac.
+  </p>
+  <p>
+    More: <a href="/what-can-mosyle-see/">what Mosyle can see on a Mac</a>, and
+    <a href="/what-is-leeryai/">what LeeryAI is</a>.
+  </p>
+</Base>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'What is LeeryAI? Mosyle’s AI engine for Mac, explained',
+    description: 'What Mosyle’s LeeryAI is, what Automated Zero Trust does on a managed Mac, and what is and isn’t publicly known about it.',
+    mainEntityOfPage: 'https://no-mo.org/what-is-leeryai/',
+    author: { '@type': 'Organization', name: 'No-Mo' },
+  },
+];
+---
+
+<Base
+  title="What is LeeryAI? Mosyle’s AI engine for Mac, explained"
+  description="LeeryAI is the AI engine behind Mosyle’s Automated Zero Trust for Mac. What it does, what it watches, where it comes from and what isn’t publicly known."
+  schema={schema}
+>
+  <h1>What is LeeryAI?</h1>
+  <p class="lede">
+    LeeryAI is the name Mosyle gives the AI engine behind Automated Zero Trust, a security feature for Macs that an
+    organisation manages with Mosyle.
+  </p>
+
+  <h2>Where LeeryAI comes from</h2>
+  <p>
+    Mosyle makes device-management (MDM) and security software for Apple devices only. Employers and schools use it
+    to set up, configure and secure the Macs, iPhones and iPads they own. In September 2023 Mosyle announced
+    Automated Zero Trust for macOS and said it was powered by LeeryAI, which it called its proprietary, lightweight
+    AI engine. At launch it was offered to a select group of customers as a private beta.
+  </p>
+
+  <h2>What LeeryAI does on a Mac</h2>
+  <p>
+    In Mosyle’s words, Automated Zero Trust “automatically tracks, evaluates, and analyzes every executable code
+    running on each Mac to build and maintain a trust list.” The idea is to allow what is known to be good and
+    treat everything else with suspicion, where traditional antivirus blocks what is known to be bad.
+  </p>
+  <p>
+    VentureBeat’s coverage of the launch reported that Mosyle “monitors every single event on a device” and
+    combines that with what it knows about other devices in the same organisation, and that LeeryAI builds a model
+    for each device of what should and should not be running. The same piece says the engine is trained on, and
+    learns from, the data Mosyle’s MDM already holds about device configuration, usage and management.
+  </p>
+
+  <h2>What isn’t publicly known</h2>
+  <ul>
+    <li>Whether the engine runs on the Mac itself or in Mosyle’s cloud.</li>
+    <li>Exactly which data leaves the Mac as part of it.</li>
+    <li>What a person using the Mac sees, if anything, when it makes a decision.</li>
+  </ul>
+  <p>
+    The launch coverage describes program and event monitoring. It does not mention screen capture, keystrokes or
+    reading the contents of files, and this page does not claim LeeryAI does any of those.
+  </p>
+
+  <h2>Is LeeryAI on my Mac?</h2>
+  <p>
+    Only if an organisation manages your Mac with Mosyle. A personal Mac that was never enrolled in a company’s or
+    school’s device management will not have it. To find out, run <a href="/">No-Mo</a> or
+    <a href="/check-for-mosyle-on-mac/">check by hand in Terminal</a>.
+  </p>
+
+  <h2>Can I turn LeeryAI off?</h2>
+  <p>
+    Not from the Mac. Automated Zero Trust is switched on and configured by an administrator in the organisation’s
+    Mosyle console. If the Mac is your employer’s or school’s, their IT team can tell you whether it is enabled and
+    what it records.
+  </p>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>
+      <a href="https://venturebeat.com/security/mosyle-launches-ai-driven-zero-trust-platform-for-securing-macos-against-cyber-threats">
+        VentureBeat: Mosyle launches AI-driven zero-trust platform for securing macOS against cyber threats
+      </a> (19 September 2023)
+    </li>
+    <li>
+      <a href="https://www.businesswire.com/news/home/20230918281021/en/Mosyle-Unveils-First-AI-Powered-Zero-Trust-Security-for-macOS">
+        Business Wire: Mosyle Unveils First AI Powered Zero Trust Security for macOS
+      </a> (September 2023)
+    </li>
+  </ul>
+</Base>

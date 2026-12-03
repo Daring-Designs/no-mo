@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+
+const faq = [
+  {
+    question: 'What is Mosyle on my Mac?',
+    answer:
+      'Mosyle is device management (MDM) software for Apple devices. If it is on your Mac, an employer or school enrolled the Mac so they can install apps and settings on it, and often security tools as well.',
+  },
+  {
+    question: 'What is Mosyle Manager?',
+    answer:
+      'Mosyle Manager is the name Mosyle uses for its product for schools. Mosyle Business and Mosyle Fuse are the versions sold to companies. All of them manage Apple devices in the same basic way.',
+  },
+  {
+    question: 'Is Mosyle spyware?',
+    answer:
+      'No. It is commercial management software that an organisation installs on devices it controls. It can still hold a lot of access to the Mac, and the person using the Mac is usually not shown what is collected.',
+  },
+  {
+    question: 'Can I remove Mosyle from my Mac?',
+    answer:
+      'Not usually, if the Mac belongs to your employer or school. A Mac enrolled through Apple’s automated enrolment re-enrols itself after being erased. Ask the IT team. If you bought the Mac second-hand and it is still enrolled, the previous organisation has to release it.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'What is Mosyle, and why is it on my Mac?',
+    mainEntityOfPage: 'https://no-mo.org/what-is-mosyle/',
+    author: { '@type': 'Organization', name: 'No-Mo' },
+  },
+];
+---
+
+<Base
+  title="What is Mosyle, and why is it on my Mac? Mosyle Manager and MDM explained"
+  description="Mosyle is device management software your employer or school puts on a Mac. What Mosyle Manager, Mosyle Business, Self-Service and the Mosyle MDM agent are, and how to see what they do."
+  schema={schema}
+>
+  <h1>What is Mosyle, and why is it on my Mac?</h1>
+  <p class="lede">
+    Mosyle is software that lets an organisation manage Apple devices. If you have found it on your Mac, your
+    employer or school put it there. Here is what the pieces are, from the point of view of the person using the
+    Mac.
+  </p>
+
+  <h2>The short version</h2>
+  <p>
+    Mosyle is an MDM, which stands for mobile device management. Apple builds a management system into macOS, and
+    an MDM is the service an organisation uses to drive it: installing apps, pushing settings, enforcing a
+    passcode, locking a lost Mac. Mosyle makes only Apple device management, and sells it under a few names:
+  </p>
+  <ul>
+    <li><strong>Mosyle Manager</strong> for schools.</li>
+    <li><strong>Mosyle Business</strong> and <strong>Mosyle Fuse</strong> for companies.</li>
+  </ul>
+  <p>
+    On top of management, Mosyle sells security tools that run on the Mac itself: antivirus, web filtering, admin
+    rights on request, and “Automated Zero Trust”, which Mosyle says is powered by
+    <a href="/what-is-leeryai/">LeeryAI</a>.
+  </p>
+
+  <h2>What it looks like on a Mac</h2>
+  <p>
+    A <a href="/">No-Mo</a> report from a Mac managed by Mosyle Business listed these. Yours may have fewer,
+    depending on what your organisation switched on.
+  </p>
+  <table>
+    <thead>
+      <tr><th>What you see</th><th>Where</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Self-Service</strong></td>
+        <td>An app in Applications. It is the catalogue of software your organisation lets you install.</td>
+      </tr>
+      <tr>
+        <td><strong>MosyleSecurity</strong> and <strong>MosyleZeroTrust</strong></td>
+        <td>Apps in Applications, each with a system extension that holds Endpoint Security access.</td>
+      </tr>
+      <tr>
+        <td><strong>Mosyle MDM Agent</strong>, <strong>MosyleMDM</strong>, <strong>MosyleMonitor</strong></td>
+        <td>Background processes in Activity Monitor, started from <code>/Library/Application Support/Mosyle</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>A management profile</strong></td>
+        <td>System Settings, General, Device Management.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    All of it was signed by Mosyle Corporation, and its identifiers start with <code>com.mosyle.</code>, which is
+    how you can tell real Mosyle software from something borrowing the name.
+  </p>
+
+  <h2>Why it is there</h2>
+  <p>
+    Because the Mac is enrolled in your organisation’s device management. Most are enrolled automatically: the
+    organisation buys the Mac, Apple records who owns it, and the Mac enrols itself the first time it is set up.
+    Nobody has to install anything by hand, and macOS shows one screen about remote management during setup.
+  </p>
+
+  <h2>What it can do</h2>
+  <p>
+    Management alone covers the device, its apps and its settings. The security tools go further, because they
+    watch what runs. The full breakdown is in
+    <a href="/what-can-mosyle-see/">what Mosyle can see on your Mac</a>.
+  </p>
+
+  <h2>Questions people ask</h2>
+  {
+    faq.map((entry) => (
+      <>
+        <h3>{entry.question}</h3>
+        <p>{entry.answer}</p>
+      </>
+    ))
+  }
+
+  <h2>See what it is doing on yours</h2>
+  <ul>
+    <li><a href="/">Run No-Mo</a>, a free Mac app that lists every piece of Mosyle software and what it is allowed to do.</li>
+    <li><a href="/check-for-mosyle-on-mac/">Check by hand in Terminal</a> if you would rather not run an app.</li>
+    <li><a href="/ask-your-it-team/">Ask your IT team</a> what is switched on. Only they can see that.</li>
+  </ul>
+
+  <p class="sources">
+    Sources: Mosyle’s product pages at <a href="https://business.mosyle.com/">business.mosyle.com</a>, and a No-Mo
+    report from a Mosyle-managed Mac.
+  </p>
+</Base>
